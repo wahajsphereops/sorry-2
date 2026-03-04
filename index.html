@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Am Sorry 🥺</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+.container {
+    max-width: 600px;
+    padding: 30px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: #ff4e6a;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e6a;
+    color: white;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h2>I Know You're Angry 🥺</h2>
+    <p>
+        I know I messed up. And I know saying sorry doesn’t magically fix everything. 
+        But I need you to know something from my heart — you matter to me more than my ego, 
+        more than my stubbornness, more than being right. I miss the way you talk, 
+        the way you laugh, the way you look at me when you pretend to be angry but 
+        secretly care. I hate that I made you feel upset because the last thing I 
+        ever want is to be the reason behind your sadness. If I could go back and 
+        fix things, I would do it without thinking twice. I don’t want distance, 
+        I don’t want silence, I don’t want this tension. I just want us — happy, 
+        laughing, annoying each other, and planning things like we always do. 
+        Please don’t let one mistake be bigger than what we have.
+    </p>
+    <button onclick="nextPage()">Okay… Continue 😔</button>
+</div>
+
+<!-- PAGE 2 (FUNNY) -->
+<div class="page" id="page2">
+    <h2>Important Question 🤨</h2>
+    <p>
+        Be honest...  
+        Are you really that angry?  
+        Or are you just enjoying ignoring me? 😭
+    </p>
+    <button onclick="nextPage()">Fine, Maybe A Little 😂</button>
+</div>
+
+<!-- PAGE 3 (FUNNY) -->
+<div class="page" id="page3">
+    <h2>Breaking News 🚨</h2>
+    <p>
+        Local Boy Realizes He Is Wrong After Argument.  
+        Sources say he misses her terribly and cannot survive 
+        without her daily attitude and dramatic reactions.
+    </p>
+    <button onclick="nextPage()">This Is True 🤦‍♂️</button>
+</div>
+
+<!-- PAGE 4 (FUNNY THREAT) -->
+<div class="page" id="page4">
+    <h2>Serious Matter 😤</h2>
+    <p>
+        If you don’t forgive me soon,  
+        I might have to start writing poetry.  
+        And trust me… nobody wants that.
+    </p>
+    <button onclick="nextPage()">Okay Okay Relax 😭</button>
+</div>
+
+<!-- PAGE 5 (FORGIVENESS) -->
+<div class="page" id="page5">
+    <h2>Will You Forgive Me? 💞</h2>
+    <button onclick="forgive()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😒</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="page6">
+    <h2>You Chose Correctly 😌❤️</h2>
+    <p>
+        Thank you for giving me another chance.  
+        I promise to do better, communicate better, 
+        and never take you for granted again.  
+        Now come here… stop being angry. 🤍
+    </p>
+</div>
+
+</div>
+
+<script>
+let currentPage = 1;
+
+function nextPage() {
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+}
+
+function forgive() {
+    document.getElementById("page5").classList.remove("active");
+    document.getElementById("page6").classList.add("active");
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
